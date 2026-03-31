@@ -1,0 +1,134 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #1f2937;
+  background: #f7f3eb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --ring: rgba(184, 149, 95, 0.45);
+  --panel: rgba(255, 255, 255, 0.74);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  background: #f7f3eb;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+::selection {
+  background: rgba(184, 149, 95, 0.2);
+}
+
+@layer components {
+  .luxury-panel {
+    @apply border border-white/50 bg-glass-panel shadow-soft backdrop-blur-xl;
+  }
+
+  .luxury-card {
+    @apply luxury-panel relative overflow-hidden rounded-[2rem];
+  }
+
+  .luxury-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.38) 50%, transparent 80%);
+    transform: translateX(-120%);
+    opacity: 0;
+    transition: opacity 220ms ease;
+    pointer-events: none;
+  }
+
+  .luxury-card:hover::before {
+    opacity: 1;
+    animation: shimmer 1.6s ease;
+  }
+
+  .luxury-input {
+    @apply w-full rounded-2xl border border-pine/10 bg-white/80 px-4 py-3 text-pine shadow-inset outline-none;
+  }
+
+  .luxury-input:hover {
+    border-color: rgba(184, 149, 95, 0.4);
+    transform: translateY(-1px);
+  }
+
+  .luxury-button {
+    @apply inline-flex items-center justify-center rounded-full px-5 py-3 font-medium;
+  }
+
+  .luxury-button-primary {
+    @apply luxury-button bg-pine text-white shadow-soft;
+  }
+
+  .luxury-button-primary:hover {
+    background: #102923;
+    transform: translateY(-2px);
+    box-shadow: 0 20px 42px rgba(16, 41, 35, 0.22);
+  }
+
+  .luxury-button-accent {
+    @apply luxury-button bg-ember text-white shadow-soft;
+  }
+
+  .luxury-button-accent:hover {
+    background: #a6532e;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(192, 102, 57, 0.24);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
